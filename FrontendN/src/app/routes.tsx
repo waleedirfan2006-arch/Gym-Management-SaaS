@@ -3,8 +3,8 @@ import { AdminLayout, MemberLayout, PublicLayout } from "../layouts";
 import { AdminOverviewPage } from "../features/admin/AdminOverviewPage";
 import { LoginPage } from "../features/auth/LoginPage";
 import { SetPasswordPage } from "../features/auth/SetPasswordPage";
-import { MemberPaymentPlaceholderPage } from "../features/member/MemberPaymentPlaceholderPage";
-import { MemberStatusPlaceholderPage } from "../features/member/MemberStatusPlaceholderPage";
+import { MemberPaymentPage } from "../features/member/MemberPaymentPage";
+import { MemberStatusPage } from "../features/member/MemberStatusPage";
 import { MembersPage } from "../features/members/MembersPage";
 import { PaymentsPage } from "../features/payments/PaymentsPage";
 import { PlansPage } from "../features/plans/PlansPage";
@@ -41,8 +41,8 @@ export function AppRoutes() {
       {/* Member routes (protected) */}
       <Route element={<RequireAuth allowedRoles={["member"]} />}>
         <Route path="/member" element={<MemberLayout />}>
-          <Route index element={<MemberStatusPlaceholderPage />} />
-          <Route path="payment" element={<MemberPaymentPlaceholderPage />} />
+          <Route index element={<MemberStatusPage />} />
+          <Route path="payment" element={<MemberPaymentPage />} />
         </Route>
       </Route>
 

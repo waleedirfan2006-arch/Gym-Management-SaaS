@@ -36,3 +36,11 @@ export {
   rejectPayment,
 } from "./paymentService";
 export type { PaymentErrorCode } from "./paymentService";
+
+export {
+  MemberPortalError,
+  getMyMembership,
+  getMyPayments,
+  submitRenewalPayment,
+} from "./memberPortalService";
+export type { MemberPortalErrorCode } from "./memberPortalService";

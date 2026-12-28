@@ -70,6 +70,23 @@ export interface RecordCashPaymentPayload {
 }
 
 /** (proposed) */
+export interface MemberMembershipSummary {
+  member: Member;
+  planName: string;
+  monthlyAmount: number; // PKR
+  daysRemaining: number;
+  isExpiringSoon: boolean;
+}
+
+/** (proposed) */
+export interface SubmitRenewalPaymentPayload {
+  method: PaymentMethod;
+  transactionId?: string;
+  screenshotUrl?: string;
+  notes?: string;
+}
+
+/** (proposed) */
 export interface RegistrationRequest {
   id: string;
   fullName: string;
@@ -116,6 +133,7 @@ export interface AuthUser {
   email: string;
   phone: string;
   role: Role;
+  memberId?: string;
 }
 
 /** (proposed) */

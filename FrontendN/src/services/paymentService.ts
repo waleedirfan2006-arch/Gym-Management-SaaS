@@ -1,5 +1,5 @@
 import { mockPayments } from "../mocks";
-import type { Payment, RecordCashPaymentPayload } from "../types";
+import type { Payment, PaymentMethod, RecordCashPaymentPayload } from "../types";
 import { isMockAuthEnabled } from "./authService";
 import { listMembers } from "./memberService";
 
@@ -8,6 +8,7 @@ export type PaymentErrorCode =
   | "INVALID_STATE"
   | "INVALID_AMOUNT"
   | "MEMBER_NOT_FOUND"
+  | "STORAGE_QUOTA_EXCEEDED"
   | "API_NOT_IMPLEMENTED";
 
 export class PaymentServiceError extends Error {
@@ -73,7 +74,23 @@ function readStoredPayments(): Payment[] {
 }
 
 function writeStoredPayments(items: Payment[]): void {
-  window.sessionStorage.setItem(PAYMENTS_STORAGE_KEY, JSON.stringify(items));
+  try {
+    window.sessionStorage.setItem(PAYMENTS_STORAGE_KEY, JSON.stringify(items));
+  } catch (error) {
+    if (
+      error instanceof DOMException &&
+      (error.name === "QuotaExceededError" || error.name === "NS_ERROR_DOM_QUOTA_REACHED")
+    ) {
+      throw new PaymentServiceError(
+        "Browser session storage is full. Please upload a smaller screenshot image and try again.",
+        "STORAGE_QUOTA_EXCEEDED"
+      );
+    }
+    throw new PaymentServiceError(
+      "Unable to save payment in mock session storage.",
+      "STORAGE_QUOTA_EXCEEDED"
+    );
+  }
 }
 
 function generateMockPaymentId(existing: Payment[]): string {
@@ -223,6 +240,54 @@ export async function recordCashPayment(
     paidAt: now,
     status: "approved",
     reviewedAt: now,
+    ...(trimmedNotes ? { notes: trimmedNotes } : {}),
+  };
+
+  writeStoredPayments([created, ...current]);
+  return created;
+}
+
+export interface CreatePendingMemberPaymentInput {
+  memberId: string;
+  memberName: string;
+  amount: number;
+  method: PaymentMethod;
+  transactionId?: string;
+  screenshotUrl?: string;
+  notes?: string;
+}
+
+/**
+ * Shared mock storage helper for member-submitted renewal payments.
+ * Creates a pending payment only — does not mutate member data or expiry dates.
+ */
+export async function createPendingMemberPayment(
+  input: CreatePendingMemberPaymentInput
+): Promise<Payment> {
+  assertMockMode();
+  await delay(MOCK_DELAY_MS);
+
+  if (!Number.isFinite(input.amount) || input.amount <= 0) {
+    throw new PaymentServiceError(
+      "Unable to determine a valid renewal amount for this plan.",
+      "INVALID_AMOUNT"
+    );
+  }
+
+  const current = readStoredPayments();
+  const trimmedTransactionId = input.transactionId?.trim();
+  const trimmedNotes = input.notes?.trim();
+
+  const created: Payment = {
+    id: generateMockPaymentId(current),
+    memberId: input.memberId,
+    memberName: input.memberName,
+    amount: Math.round(input.amount),
+    method: input.method,
+    ...(trimmedTransactionId ? { transactionId: trimmedTransactionId } : {}),
+    ...(input.screenshotUrl ? { screenshotUrl: input.screenshotUrl } : {}),
+    paidAt: new Date().toISOString(),
+    status: "pending",
     ...(trimmedNotes ? { notes: trimmedNotes } : {}),
   };
 
