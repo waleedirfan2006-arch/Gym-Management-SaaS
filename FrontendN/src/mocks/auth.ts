@@ -27,6 +27,7 @@ export const mockAuthAccounts: MockAuthAccount[] = [
       email: "member@gym.example",
       phone: "+92-300-0000001",
       role: "member",
+      memberId: "M-1001",
     },
     demoPassword: "Password123!",
   },

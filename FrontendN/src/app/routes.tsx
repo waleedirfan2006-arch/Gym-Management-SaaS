@@ -3,11 +3,11 @@ import { AdminLayout, MemberLayout, PublicLayout } from "../layouts";
 import { AdminOverviewPage } from "../features/admin/AdminOverviewPage";
 import { LoginPage } from "../features/auth/LoginPage";
 import { SetPasswordPage } from "../features/auth/SetPasswordPage";
-import { MemberPaymentPlaceholderPage } from "../features/member/MemberPaymentPlaceholderPage";
-import { MemberStatusPlaceholderPage } from "../features/member/MemberStatusPlaceholderPage";
+import { MemberPaymentPage } from "../features/member/MemberPaymentPage";
+import { MemberStatusPage } from "../features/member/MemberStatusPage";
 import { MembersPage } from "../features/members/MembersPage";
-import { PaymentsPlaceholderPage } from "../features/payments/PaymentsPlaceholderPage";
-import { PlansPlaceholderPage } from "../features/plans/PlansPlaceholderPage";
+import { PaymentsPage } from "../features/payments/PaymentsPage";
+import { PlansPage } from "../features/plans/PlansPage";
 import { RegisterPage } from "../features/registrations/RegisterPage";
 import { RegistrationsPage } from "../features/registrations/RegistrationsPage";
 import { NotFoundPage } from "./NotFoundPage";
@@ -33,16 +33,16 @@ export function AppRoutes() {
           <Route index element={<AdminOverviewPage />} />
           <Route path="registrations" element={<RegistrationsPage />} />
           <Route path="members" element={<MembersPage />} />
-          <Route path="plans" element={<PlansPlaceholderPage />} />
-          <Route path="payments" element={<PaymentsPlaceholderPage />} />
+          <Route path="plans" element={<PlansPage />} />
+          <Route path="payments" element={<PaymentsPage />} />
         </Route>
       </Route>
 
       {/* Member routes (protected) */}
       <Route element={<RequireAuth allowedRoles={["member"]} />}>
         <Route path="/member" element={<MemberLayout />}>
-          <Route index element={<MemberStatusPlaceholderPage />} />
-          <Route path="payment" element={<MemberPaymentPlaceholderPage />} />
+          <Route index element={<MemberStatusPage />} />
+          <Route path="payment" element={<MemberPaymentPage />} />
         </Route>
       </Route>
 

@@ -57,6 +57,33 @@ export interface Payment {
   screenshotUrl?: string;
   paidAt: string; // ISO date-time
   status: PaymentStatus;
+  reviewedAt?: string; // ISO date-time
+  rejectionReason?: string;
+  notes?: string;
+}
+
+/** (proposed) */
+export interface RecordCashPaymentPayload {
+  memberId: string;
+  amount: number; // PKR
+  notes?: string;
+}
+
+/** (proposed) */
+export interface MemberMembershipSummary {
+  member: Member;
+  planName: string;
+  monthlyAmount: number; // PKR
+  daysRemaining: number;
+  isExpiringSoon: boolean;
+}
+
+/** (proposed) */
+export interface SubmitRenewalPaymentPayload {
+  method: PaymentMethod;
+  transactionId?: string;
+  screenshotUrl?: string;
+  notes?: string;
 }
 
 /** (proposed) */
@@ -106,6 +133,7 @@ export interface AuthUser {
   email: string;
   phone: string;
   role: Role;
+  memberId?: string;
 }
 
 /** (proposed) */
