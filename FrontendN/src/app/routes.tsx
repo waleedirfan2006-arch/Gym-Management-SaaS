@@ -8,8 +8,8 @@ import { MemberStatusPlaceholderPage } from "../features/member/MemberStatusPlac
 import { MembersPlaceholderPage } from "../features/members/MembersPlaceholderPage";
 import { PaymentsPlaceholderPage } from "../features/payments/PaymentsPlaceholderPage";
 import { PlansPlaceholderPage } from "../features/plans/PlansPlaceholderPage";
-import { RegisterPlaceholderPage } from "../features/registrations/RegisterPlaceholderPage";
-import { RegistrationsPlaceholderPage } from "../features/registrations/RegistrationsPlaceholderPage";
+import { RegisterPage } from "../features/registrations/RegisterPage";
+import { RegistrationsPage } from "../features/registrations/RegistrationsPage";
 import { NotFoundPage } from "./NotFoundPage";
 import { RedirectIfAuthenticated, RequireAuth } from "./RouteGuards";
 
@@ -23,7 +23,7 @@ export function AppRoutes() {
         <Route element={<RedirectIfAuthenticated />}>
           <Route path="/login" element={<LoginPage />} />
         </Route>
-        <Route path="/register" element={<RegisterPlaceholderPage />} />
+        <Route path="/register" element={<RegisterPage />} />
         <Route path="/set-password" element={<SetPasswordPage />} />
       </Route>
 
@@ -31,7 +31,7 @@ export function AppRoutes() {
       <Route element={<RequireAuth allowedRoles={["admin"]} />}>
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminOverviewPage />} />
-          <Route path="registrations" element={<RegistrationsPlaceholderPage />} />
+          <Route path="registrations" element={<RegistrationsPage />} />
           <Route path="members" element={<MembersPlaceholderPage />} />
           <Route path="plans" element={<PlansPlaceholderPage />} />
           <Route path="payments" element={<PaymentsPlaceholderPage />} />
