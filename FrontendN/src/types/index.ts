@@ -68,6 +68,35 @@ export interface RegistrationRequest {
   planId: string;
   submittedAt: string; // ISO date-time
   status: RegistrationStatus;
+  reviewedAt?: string; // ISO date-time
+  rejectionReason?: string;
+  inviteToken?: string;
+  inviteLink?: string;
+}
+
+/** (proposed) */
+export interface RegistrationSubmission {
+  fullName: string;
+  phone: string;
+  email?: string;
+  planId: string;
+}
+
+/** (proposed) */
+export interface CreateMemberPayload {
+  fullName: string;
+  phone: string;
+  email?: string;
+  planId: string;
+  joiningDate?: string; // ISO date (YYYY-MM-DD), optional
+}
+
+/** (proposed) */
+export interface UpdateMemberPayload {
+  fullName: string;
+  phone: string;
+  email?: string;
+  planId: string;
 }
 
 /** (proposed) */

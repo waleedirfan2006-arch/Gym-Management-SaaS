@@ -22,6 +22,7 @@ export class AuthServiceError extends Error {
 }
 
 const SESSION_STORAGE_KEY = "gym_management_mock_session";
+const INVITE_TOKENS_STORAGE_KEY = "gym_management_mock_invite_tokens";
 const MOCK_DELAY_MS = 350;
 
 /**
@@ -75,6 +76,37 @@ function clearMockSession(): void {
   window.sessionStorage.removeItem(SESSION_STORAGE_KEY);
 }
 
+function readStoredInviteTokens(): string[] {
+  try {
+    const raw = window.sessionStorage.getItem(INVITE_TOKENS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((item): item is string => typeof item === "string" && item.length > 0);
+  } catch {
+    return [];
+  }
+}
+
+export function registerMockInviteToken(token: string): void {
+  const trimmed = token.trim();
+  if (!trimmed) return;
+  const existing = readStoredInviteTokens();
+  if (!existing.includes(trimmed)) {
+    window.sessionStorage.setItem(
+      INVITE_TOKENS_STORAGE_KEY,
+      JSON.stringify([...existing, trimmed])
+    );
+  }
+}
+
+function isValidMockInviteToken(token: string): boolean {
+  const trimmed = token.trim();
+  if (!trimmed) return false;
+  if (trimmed === MOCK_DEMO_INVITE_TOKEN) return true;
+  return readStoredInviteTokens().includes(trimmed);
+}
+
 function assertMockMode(): void {
   if (!isMockAuthEnabled()) {
     throw new AuthServiceError(
@@ -126,7 +158,7 @@ export async function setPassword(payload: SetPasswordPayload): Promise<void> {
   assertMockMode();
   await delay(MOCK_DELAY_MS);
 
-  if (payload.token.trim() !== MOCK_DEMO_INVITE_TOKEN) {
+  if (!isValidMockInviteToken(payload.token)) {
     throw new AuthServiceError(
       "This invite link is invalid or has expired. Ask the gym admin to copy a new invite link.",
       "INVALID_TOKEN"

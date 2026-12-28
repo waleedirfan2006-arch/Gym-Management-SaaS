@@ -1,4 +1,5 @@
 import type { RegistrationRequest } from "../types";
+import { MOCK_DEMO_INVITE_TOKEN } from "./auth";
 
 /** Synthetic QR registration requests for UI placeholders only. */
 export const mockRegistrations: RegistrationRequest[] = [
@@ -27,5 +28,8 @@ export const mockRegistrations: RegistrationRequest[] = [
     planId: "plan-personal-training",
     submittedAt: "2026-12-25T16:15:00Z",
     status: "approved",
+    reviewedAt: "2026-12-25T18:00:00Z",
+    inviteToken: MOCK_DEMO_INVITE_TOKEN,
+    inviteLink: `/set-password?token=${MOCK_DEMO_INVITE_TOKEN}`,
   },
 ];
