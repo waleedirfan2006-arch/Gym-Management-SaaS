@@ -26,3 +26,13 @@ export {
   updateMember,
 } from "./memberService";
 export type { MemberErrorCode } from "./memberService";
+
+export {
+  PaymentServiceError,
+  approvePayment,
+  listPayments,
+  markCashReceived,
+  recordCashPayment,
+  rejectPayment,
+} from "./paymentService";
+export type { PaymentErrorCode } from "./paymentService";

@@ -57,6 +57,16 @@ export interface Payment {
   screenshotUrl?: string;
   paidAt: string; // ISO date-time
   status: PaymentStatus;
+  reviewedAt?: string; // ISO date-time
+  rejectionReason?: string;
+  notes?: string;
+}
+
+/** (proposed) */
+export interface RecordCashPaymentPayload {
+  memberId: string;
+  amount: number; // PKR
+  notes?: string;
 }
 
 /** (proposed) */
