@@ -83,6 +83,23 @@ export interface RegistrationSubmission {
 }
 
 /** (proposed) */
+export interface CreateMemberPayload {
+  fullName: string;
+  phone: string;
+  email?: string;
+  planId: string;
+  joiningDate?: string; // ISO date (YYYY-MM-DD), optional
+}
+
+/** (proposed) */
+export interface UpdateMemberPayload {
+  fullName: string;
+  phone: string;
+  email?: string;
+  planId: string;
+}
+
+/** (proposed) */
 export interface AuthUser {
   id: string;
   fullName: string;

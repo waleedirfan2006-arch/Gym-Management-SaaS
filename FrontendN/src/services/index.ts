@@ -18,3 +18,11 @@ export {
   submitRegistration,
 } from "./registrationService";
 export type { RegistrationErrorCode } from "./registrationService";
+
+export {
+  MemberServiceError,
+  createMember,
+  listMembers,
+  updateMember,
+} from "./memberService";
+export type { MemberErrorCode } from "./memberService";

@@ -5,7 +5,7 @@ import { LoginPage } from "../features/auth/LoginPage";
 import { SetPasswordPage } from "../features/auth/SetPasswordPage";
 import { MemberPaymentPlaceholderPage } from "../features/member/MemberPaymentPlaceholderPage";
 import { MemberStatusPlaceholderPage } from "../features/member/MemberStatusPlaceholderPage";
-import { MembersPlaceholderPage } from "../features/members/MembersPlaceholderPage";
+import { MembersPage } from "../features/members/MembersPage";
 import { PaymentsPlaceholderPage } from "../features/payments/PaymentsPlaceholderPage";
 import { PlansPlaceholderPage } from "../features/plans/PlansPlaceholderPage";
 import { RegisterPage } from "../features/registrations/RegisterPage";
@@ -32,7 +32,7 @@ export function AppRoutes() {
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminOverviewPage />} />
           <Route path="registrations" element={<RegistrationsPage />} />
-          <Route path="members" element={<MembersPlaceholderPage />} />
+          <Route path="members" element={<MembersPage />} />
           <Route path="plans" element={<PlansPlaceholderPage />} />
           <Route path="payments" element={<PaymentsPlaceholderPage />} />
         </Route>
