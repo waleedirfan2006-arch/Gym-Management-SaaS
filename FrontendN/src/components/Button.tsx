@@ -13,19 +13,19 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand-600 text-white hover:bg-brand-700 focus-visible:outline-brand-600",
+    "bg-brand-600 text-white shadow-[0_10px_24px_rgba(47,107,255,0.28)] hover:bg-brand-700 hover:-translate-y-0.5 focus-visible:outline-brand-600",
   secondary:
-    "bg-white text-slate-900 border border-slate-300 hover:bg-slate-50 focus-visible:outline-brand-600",
+    "bg-white text-slate-900 border border-slate-300 hover:border-brand-500 hover:bg-slate-50 focus-visible:outline-brand-600",
   danger:
-    "bg-red-600 text-white hover:bg-red-700 focus-visible:outline-red-600",
+    "bg-red-600 text-white hover:bg-red-700 hover:-translate-y-0.5 focus-visible:outline-red-600",
   ghost:
     "bg-transparent text-slate-700 hover:bg-slate-100 focus-visible:outline-brand-600",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
   sm: "px-3 py-1.5 text-xs",
-  md: "px-4 py-2 text-sm",
-  lg: "px-5 py-2.5 text-base",
+  md: "px-4 py-2.5 text-sm",
+  lg: "px-5 py-3 text-base",
 };
 
 export function Button({
@@ -47,9 +47,9 @@ export function Button({
       disabled={isDisabled}
       aria-busy={loading || undefined}
       className={[
-        "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors",
+        "inline-flex items-center justify-center gap-2 rounded-xl font-semibold tracking-tight",
         "focus-visible:outline-2 focus-visible:outline-offset-2",
-        "disabled:cursor-not-allowed disabled:opacity-60",
+        "disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0",
         variantClasses[variant],
         sizeClasses[size],
         fullWidth ? "w-full" : "",

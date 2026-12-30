@@ -56,16 +56,12 @@ export function Table<T>({
 
   if (data.length === 0) {
     return (
-      <EmptyState
-        title={emptyTitle}
-        description={emptyDescription}
-        action={emptyAction}
-      />
+      <EmptyState title={emptyTitle} description={emptyDescription} action={emptyAction} />
     );
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+    <div className="surface-card overflow-hidden rounded-2xl">
       <div className="overflow-x-auto">
         <table className="min-w-full divide-y divide-slate-200 text-sm">
           {caption && <caption className="sr-only">{caption}</caption>}
@@ -76,7 +72,7 @@ export function Table<T>({
                   key={column.key}
                   scope="col"
                   className={[
-                    "whitespace-nowrap px-4 py-3 text-xs font-semibold uppercase tracking-wide text-slate-500",
+                    "whitespace-nowrap px-4 py-3.5 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500",
                     alignClasses[column.align ?? "left"],
                     column.className ?? "",
                   ]
@@ -90,12 +86,12 @@ export function Table<T>({
           </thead>
           <tbody className="divide-y divide-slate-100 bg-white">
             {data.map((row) => (
-              <tr key={rowKey(row)} className="hover:bg-slate-50/70">
+              <tr key={rowKey(row)} className="transition-colors hover:bg-brand-50/60">
                 {columns.map((column) => (
                   <td
                     key={column.key}
                     className={[
-                      "whitespace-nowrap px-4 py-3 text-slate-700",
+                      "whitespace-nowrap px-4 py-3.5 text-slate-700",
                       alignClasses[column.align ?? "left"],
                       column.className ?? "",
                     ]

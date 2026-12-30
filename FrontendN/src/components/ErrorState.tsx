@@ -14,11 +14,8 @@ export function ErrorState({
   retryLabel = "Try again",
 }: ErrorStateProps) {
   return (
-    <div
-      role="alert"
-      className="flex flex-col items-center justify-center gap-3 rounded-xl border border-red-200 bg-red-50 px-6 py-10 text-center"
-    >
-      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-100 text-red-600">
+    <div role="alert" className="notice-error flex flex-col items-center justify-center gap-3 rounded-2xl px-6 py-10 text-center">
+      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-red-100 text-red-600">
         <svg
           className="h-5 w-5"
           viewBox="0 0 24 24"
@@ -35,8 +32,8 @@ export function ErrorState({
         </svg>
       </div>
       <div className="space-y-1">
-        <h3 className="text-sm font-semibold text-red-900">{title}</h3>
-        <p className="max-w-md text-sm text-red-700">{message}</p>
+        <h3 className="text-sm font-bold">{title}</h3>
+        <p className="max-w-md text-sm opacity-90">{message}</p>
       </div>
       {onRetry && (
         <Button variant="secondary" size="sm" onClick={onRetry}>

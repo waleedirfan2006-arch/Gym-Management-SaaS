@@ -5,14 +5,14 @@ import type { Member, MembershipStatus, PaymentStatus, Plan } from "../../types"
 import { MemberFormModal } from "./MemberFormModal";
 
 const paymentBadgeClasses: Record<PaymentStatus, string> = {
-  approved: "bg-emerald-50 text-emerald-800 border-emerald-200",
-  pending: "bg-amber-50 text-amber-800 border-amber-200",
-  rejected: "bg-red-50 text-red-800 border-red-200",
+  approved: "badge badge-approved",
+  pending: "badge badge-pending",
+  rejected: "badge badge-rejected",
 };
 
 const membershipBadgeClasses: Record<MembershipStatus, string> = {
-  active: "bg-emerald-50 text-emerald-800 border-emerald-200",
-  expired: "bg-slate-100 text-slate-700 border-slate-300",
+  active: "badge badge-active",
+  expired: "badge badge-expired",
 };
 
 export function MembersPage() {
@@ -113,28 +113,14 @@ export function MembersPage() {
       key: "paymentStatus",
       header: "Payment Status",
       render: (row) => (
-        <span
-          className={[
-            "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium capitalize",
-            paymentBadgeClasses[row.paymentStatus],
-          ].join(" ")}
-        >
-          {row.paymentStatus}
-        </span>
+        <span className={paymentBadgeClasses[row.paymentStatus]}>{row.paymentStatus}</span>
       ),
     },
     {
       key: "membershipStatus",
       header: "Membership Status",
       render: (row) => (
-        <span
-          className={[
-            "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium capitalize",
-            membershipBadgeClasses[row.membershipStatus],
-          ].join(" ")}
-        >
-          {row.membershipStatus}
-        </span>
+        <span className={membershipBadgeClasses[row.membershipStatus]}>{row.membershipStatus}</span>
       ),
     },
     {
@@ -154,8 +140,9 @@ export function MembersPage() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold text-slate-900">Members</h1>
+        <div className="space-y-2">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-600">Directory</p>
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">Members</h1>
           <p className="text-sm text-slate-500">
             Search, add, and edit gym members. Dates and statuses are managed by the service.
           </p>
@@ -167,10 +154,7 @@ export function MembersPage() {
       </div>
 
       {successMessage && (
-        <div
-          role="status"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
-        >
+        <div role="status" className="notice notice-success">
           <span>{successMessage}</span>
           <button
             type="button"
@@ -188,13 +172,16 @@ export function MembersPage() {
           <label htmlFor="members-search" className="sr-only">
             Search members
           </label>
+          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true">
+            ⌕
+          </span>
           <input
             id="members-search"
             type="search"
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
             placeholder="Search by ID, name, phone, or email..."
-            className="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-2 focus:outline-offset-0 focus:outline-brand-600/20"
+            className="search-field"
           />
         </div>
         {isSearching && (

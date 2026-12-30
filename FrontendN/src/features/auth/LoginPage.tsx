@@ -90,10 +90,11 @@ export function LoginPage() {
 
   return (
     <div className="space-y-6">
-      <div className="space-y-1">
-        <h1 className="text-xl font-semibold text-slate-900">Sign in</h1>
+      <div className="space-y-2">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-600">GymFlow</p>
+        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">Welcome back</h1>
         <p className="text-sm text-slate-500">
-          Sign in with your gym account to access your portal.
+          Sign in with your gym account to open the front desk or member portal.
         </p>
       </div>
 

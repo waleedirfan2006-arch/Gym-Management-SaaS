@@ -135,7 +135,7 @@ export function RecordCashPaymentModal({
             aria-invalid={Boolean(fieldErrors.memberId)}
             aria-describedby={fieldErrors.memberId ? "cash-payment-member-error" : undefined}
             className={[
-              "block w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900",
+              "block w-full rounded-xl border bg-white px-3 py-2.5 text-sm text-slate-900",
               "focus:border-brand-600 focus:outline-2 focus:outline-offset-0 focus:outline-brand-600/20",
               "disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500",
               fieldErrors.memberId ? "border-red-400" : "border-slate-300",
@@ -180,7 +180,7 @@ export function RecordCashPaymentModal({
             aria-invalid={Boolean(fieldErrors.amount)}
             aria-describedby={fieldErrors.amount ? "cash-payment-amount-error" : undefined}
             className={[
-              "block w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400",
+              "block w-full rounded-xl border bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400",
               "focus:border-brand-600 focus:outline-2 focus:outline-offset-0 focus:outline-brand-600/20",
               "disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500",
               fieldErrors.amount ? "border-red-400" : "border-slate-300",
@@ -207,7 +207,7 @@ export function RecordCashPaymentModal({
             value={notes}
             onChange={(event) => setNotes(event.target.value)}
             placeholder="Optional note (e.g. received at front desk)"
-            className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-2 focus:outline-offset-0 focus:outline-brand-600/20 disabled:bg-slate-100"
+            className="block w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-2 focus:outline-offset-0 focus:outline-brand-600/20 disabled:bg-slate-100"
           />
         </div>
       </form>

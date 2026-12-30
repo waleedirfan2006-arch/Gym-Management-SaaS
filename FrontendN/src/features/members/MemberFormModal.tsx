@@ -222,7 +222,7 @@ export function MemberFormModal({
             aria-invalid={Boolean(fieldErrors.fullName)}
             aria-describedby={fieldErrors.fullName ? "member-full-name-error" : undefined}
             className={[
-              "block w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400",
+              "block w-full rounded-xl border bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400",
               "focus:border-brand-600 focus:outline-2 focus:outline-offset-0 focus:outline-brand-600/20",
               "disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500",
               fieldErrors.fullName ? "border-red-400" : "border-slate-300",
@@ -256,7 +256,7 @@ export function MemberFormModal({
               aria-invalid={Boolean(fieldErrors.phone)}
               aria-describedby={fieldErrors.phone ? "member-phone-error" : undefined}
               className={[
-                "block w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400",
+                "block w-full rounded-xl border bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400",
                 "focus:border-brand-600 focus:outline-2 focus:outline-offset-0 focus:outline-brand-600/20",
                 "disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500",
                 fieldErrors.phone ? "border-red-400" : "border-slate-300",
@@ -289,7 +289,7 @@ export function MemberFormModal({
               aria-invalid={Boolean(fieldErrors.email)}
               aria-describedby={fieldErrors.email ? "member-email-error" : undefined}
               className={[
-                "block w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400",
+                "block w-full rounded-xl border bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400",
                 "focus:border-brand-600 focus:outline-2 focus:outline-offset-0 focus:outline-brand-600/20",
                 "disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500",
                 fieldErrors.email ? "border-red-400" : "border-slate-300",
@@ -321,7 +321,7 @@ export function MemberFormModal({
             aria-invalid={Boolean(fieldErrors.planId)}
             aria-describedby={fieldErrors.planId ? "member-plan-error" : undefined}
             className={[
-              "block w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900",
+              "block w-full rounded-xl border bg-white px-3 py-2.5 text-sm text-slate-900",
               "focus:border-brand-600 focus:outline-2 focus:outline-offset-0 focus:outline-brand-600/20",
               "disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500",
               fieldErrors.planId ? "border-red-400" : "border-slate-300",
@@ -369,7 +369,7 @@ export function MemberFormModal({
                 fieldErrors.joiningDate ? "member-joining-date-error" : undefined
               }
               className={[
-                "block w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900",
+                "block w-full rounded-xl border bg-white px-3 py-2.5 text-sm text-slate-900",
                 "focus:border-brand-600 focus:outline-2 focus:outline-offset-0 focus:outline-brand-600/20",
                 "disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500",
                 fieldErrors.joiningDate ? "border-red-400" : "border-slate-300",

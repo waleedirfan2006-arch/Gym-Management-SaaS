@@ -2,20 +2,20 @@ import { Link, Outlet } from "react-router-dom";
 
 export function PublicLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
-          <Link to="/login" className="flex items-center gap-2 font-semibold text-slate-900">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-xs font-bold text-white">
-              GM
+    <div className="public-shell">
+      <header className="border-b border-white/10">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+          <Link to="/login" className="flex items-center gap-2 font-extrabold tracking-tight text-white">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-sm text-white shadow-[0_8px_20px_rgba(47,107,255,0.45)]">
+              G
             </span>
-            <span>Gym Management</span>
+            GymFlow
           </Link>
-          <nav className="flex items-center gap-3 text-sm font-medium text-slate-600">
-            <Link to="/login" className="hover:text-slate-900">
+          <nav className="flex items-center gap-2 text-sm font-semibold">
+            <Link to="/login" className="rounded-xl px-3 py-2 text-white/80 hover:bg-white/10 hover:text-white">
               Login
             </Link>
-            <Link to="/register" className="hover:text-slate-900">
+            <Link to="/register" className="rounded-xl bg-white px-3 py-2 text-slate-950 hover:bg-slate-100">
               Register
             </Link>
           </nav>
@@ -23,13 +23,13 @@ export function PublicLayout() {
       </header>
 
       <main className="flex flex-1 items-center justify-center px-4 py-10 sm:px-6">
-        <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+        <div className="public-card p-6 sm:p-8">
           <Outlet />
         </div>
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
-        Gym Management SaaS &middot; MVP Foundation Preview
+      <footer className="py-5 text-center text-xs text-white/70">
+        GymFlow · Membership desk for modern gyms
       </footer>
     </div>
   );

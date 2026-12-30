@@ -13,9 +13,9 @@ import { MemberPortalError, getMyMembership, getMyPayments } from "../../service
 import type { MemberMembershipSummary, Payment, PaymentStatus } from "../../types";
 
 const paymentBadgeClasses: Record<PaymentStatus, string> = {
-  approved: "bg-emerald-50 text-emerald-800 border-emerald-200",
-  pending: "bg-amber-50 text-amber-800 border-amber-200",
-  rejected: "bg-red-50 text-red-800 border-red-200",
+  approved: "badge badge-approved",
+  pending: "badge badge-pending",
+  rejected: "badge badge-rejected",
 };
 
 function formatDateTime(isoString: string): string {
@@ -55,14 +55,7 @@ const paymentColumns: TableColumn<Payment>[] = [
     key: "status",
     header: "Status",
     render: (row) => (
-      <span
-        className={[
-          "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium capitalize",
-          paymentBadgeClasses[row.status],
-        ].join(" ")}
-      >
-        {row.status}
-      </span>
+      <span className={paymentBadgeClasses[row.status]}>{row.status}</span>
     ),
   },
 ];

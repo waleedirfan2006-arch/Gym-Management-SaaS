@@ -13,9 +13,9 @@ import type { Plan, RegistrationRequest, RegistrationStatus } from "../../types"
 type StatusFilter = "all" | RegistrationStatus;
 
 const statusBadgeClasses: Record<RegistrationStatus, string> = {
-  pending: "bg-amber-50 text-amber-800 border-amber-200",
-  approved: "bg-emerald-50 text-emerald-800 border-emerald-200",
-  rejected: "bg-red-50 text-red-800 border-red-200",
+  pending: "badge badge-pending",
+  approved: "badge badge-approved",
+  rejected: "badge badge-rejected",
 };
 
 const filterOptions: { key: StatusFilter; label: string }[] = [
@@ -192,14 +192,7 @@ export function RegistrationsPage() {
       key: "status",
       header: "Status",
       render: (row) => (
-        <span
-          className={[
-            "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium capitalize",
-            statusBadgeClasses[row.status],
-          ].join(" ")}
-        >
-          {row.status}
-        </span>
+        <span className={statusBadgeClasses[row.status]}>{row.status}</span>
       ),
     },
     {
@@ -221,11 +214,12 @@ export function RegistrationsPage() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold text-slate-900">Registrations</h1>
-          <p className="text-sm text-slate-500">
-            Review QR registration requests, approve or reject applicants, and copy mock invite
-            links to share manually.
+        <div className="space-y-2">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-600">Front desk</p>
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">Registrations</h1>
+          <p className="max-w-xl text-sm text-slate-500">
+            Review QR registration requests, approve or reject applicants, and copy invite links to
+            share manually.
           </p>
         </div>
 
@@ -248,22 +242,10 @@ export function RegistrationsPage() {
               role="tab"
               aria-selected={active}
               onClick={() => setStatusFilter(option.key)}
-              className={[
-                "inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors",
-                active
-                  ? "border-brand-600 bg-brand-50 text-brand-700"
-                  : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900",
-              ].join(" ")}
+              className={active ? "filter-chip is-active" : "filter-chip"}
             >
               <span>{option.label}</span>
-              <span
-                className={[
-                  "rounded-full px-1.5 py-0.5 text-xs tabular-nums",
-                  active ? "bg-brand-100 text-brand-800" : "bg-slate-100 text-slate-600",
-                ].join(" ")}
-              >
-                {counts[option.key]}
-              </span>
+              <span className="filter-count">{counts[option.key]}</span>
             </button>
           );
         })}
@@ -353,12 +335,7 @@ export function RegistrationsPage() {
                   Status
                 </dt>
                 <dd className="mt-0.5">
-                  <span
-                    className={[
-                      "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium capitalize",
-                      statusBadgeClasses[selectedRegistration.status],
-                    ].join(" ")}
-                  >
+                  <span className={statusBadgeClasses[selectedRegistration.status]}>
                     {selectedRegistration.status}
                   </span>
                 </dd>

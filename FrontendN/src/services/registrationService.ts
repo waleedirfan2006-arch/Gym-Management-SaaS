@@ -1,13 +1,12 @@
 import { mockPlans, mockRegistrations } from "../mocks";
 import type { Plan, RegistrationRequest, RegistrationSubmission } from "../types";
 import { isMockAuthEnabled, registerMockInviteToken } from "./authService";
-
 export type RegistrationErrorCode =
   | "NOT_FOUND"
   | "INVALID_STATE"
   | "INVALID_PLAN"
-  | "API_NOT_IMPLEMENTED";
-
+  | "API_NOT_IMPLEMENTED"
+  | "API_ERROR";
 export class RegistrationServiceError extends Error {
   readonly code: RegistrationErrorCode;
 
@@ -92,12 +91,53 @@ function generateMockInviteToken(registrationId: string): string {
 }
 
 export async function listPlans(): Promise<Plan[]> {
-  assertMockMode();
-  await delay(MOCK_DELAY_MS / 2);
-  return mockPlans.map((plan) => ({
-    ...plan,
-    breakdown: plan.breakdown.map((item) => ({ ...item })),
-  }));
+  try {
+    const response = await fetch("http://127.0.0.1:8000/plans");
+
+    if (!response.ok) {
+      throw new Error(`Backend returned status ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    return data.map((item: {
+      id: number;
+      name: string;
+      joining_fee: number;
+      monthly_gym_fee: number;
+      monthly_personal_training_fee: number;
+    }) => {
+      const gymFee = Number(item.monthly_gym_fee);
+      const trainingFee = Number(item.monthly_personal_training_fee);
+
+      const breakdown = [
+        {
+          label: gymFee === 3000 ? "Gym and cardio" : "Gym",
+          amount: gymFee,
+        },
+      ];
+
+      if (trainingFee > 0) {
+        breakdown.push({
+          label: "Training",
+          amount: trainingFee,
+        });
+      }
+
+      return {
+        id: String(item.id),
+        name: item.name,
+        breakdown,
+        monthlyTotal: gymFee + trainingFee,
+        oneTimeMembershipFee: Number(item.joining_fee),
+      };
+    });
+  } catch {
+    throw new RegistrationServiceError(
+      "Unable to connect to the backend. Make sure the FastAPI server is running.",
+      "API_ERROR"
+    );
+  }
 }
 
 export async function listRegistrations(): Promise<RegistrationRequest[]> {
