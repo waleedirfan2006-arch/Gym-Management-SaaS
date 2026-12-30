@@ -20,3 +20,9 @@ class MemberResponse(BaseModel):
 
     class Config:
         from_attributes = True
+class MemberUpdate(BaseModel):
+    full_name: Optional[str] = None
+    phone_number: Optional[str] = None
+    email: Optional[str] = None
+    gender: Optional[str] = None
+    emergency_contact: Optional[str] = None
