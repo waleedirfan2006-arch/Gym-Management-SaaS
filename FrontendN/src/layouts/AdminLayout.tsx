@@ -85,7 +85,7 @@ function NavIcon({ name }: { name: NavIconName }) {
 export function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(
-    () => localStorage.getItem("gymflow-theme") === "dark"
+    () => localStorage.getItem("gymflow-theme") !== "light"
   );
 
   useEffect(() => {
@@ -109,10 +109,8 @@ export function AdminLayout() {
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     [
-      "group flex items-center gap-3 rounded-2xl px-3.5 py-3 text-sm font-semibold",
-      isActive
-        ? "bg-brand-600 text-white shadow-[0_12px_28px_rgba(47,107,255,0.35)]"
-        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white",
+      "nav-link group flex items-center gap-3 rounded-2xl px-3.5 py-3 text-sm font-semibold",
+      isActive ? "is-active" : "",
     ].join(" ");
 
   return (
@@ -131,7 +129,7 @@ export function AdminLayout() {
         ].join(" ")}
       >
         <div className="flex h-20 items-center gap-3 border-b border-inherit px-5">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-600 text-lg font-extrabold text-white shadow-[0_10px_24px_rgba(47,107,255,0.4)]">
+          <div className="brand-mark flex h-11 w-11 items-center justify-center rounded-2xl text-lg font-extrabold text-white">
             G
           </div>
           <div>
@@ -163,7 +161,7 @@ export function AdminLayout() {
               className={navLinkClass}
               onClick={() => setSidebarOpen(false)}
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-black/5 group-hover:bg-black/10 dark:bg-white/5">
+              <span className="nav-icon flex h-8 w-8 items-center justify-center rounded-xl">
                 <NavIcon name={item.icon} />
               </span>
               {item.label}
@@ -173,8 +171,8 @@ export function AdminLayout() {
 
         <div className="border-t border-inherit p-4">
           {user && (
-            <div className="mb-4 flex items-center gap-3 rounded-2xl border border-inherit bg-slate-100 px-3 py-3 dark:bg-white/5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-600 font-bold text-white">
+            <div className="sidebar-user mb-4 flex items-center gap-3 rounded-2xl px-3 py-3">
+              <div className="brand-mark flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-bold text-white">
                 {user.fullName.charAt(0).toUpperCase()}
               </div>
               <div className="min-w-0">
@@ -234,9 +232,9 @@ export function AdminLayout() {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[88rem] flex-1 p-4 sm:p-8">
-          <Outlet />
-        </main>
+        <main className="w-full min-w-0 flex-1 p-4 sm:p-6 xl:p-8">
+  <Outlet />
+</main>
       </div>
     </div>
   );

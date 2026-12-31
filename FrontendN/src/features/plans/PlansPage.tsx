@@ -63,7 +63,7 @@ export function PlansPage() {
                 className={[
                   "lift-card flex flex-col rounded-3xl border p-6",
                   featured
-                    ? "border-transparent bg-slate-950 text-white shadow-[0_24px_50px_rgba(15,23,42,0.28)]"
+                    ? "border-cyan-400/40 bg-slate-950 text-white shadow-[0_0_36px_rgba(34,211,238,0.18)]"
                     : "surface-card",
                 ].join(" ")}
               >

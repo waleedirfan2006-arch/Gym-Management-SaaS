@@ -71,7 +71,7 @@ export function Modal({
           sizeClasses[size],
         ].join(" ")}
       >
-        <div className="h-1 bg-gradient-to-r from-brand-600 via-sky-400 to-brand-700" />
+        <div className="h-1 bg-gradient-to-r from-brand-600 via-cyan-400 to-brand-700" />
         <div className="flex items-start justify-between gap-4 px-5 py-4 sm:px-6">
           <div className="space-y-1">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-600">

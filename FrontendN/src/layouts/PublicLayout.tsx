@@ -6,7 +6,7 @@ export function PublicLayout() {
       <header className="border-b border-white/10">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
           <Link to="/login" className="flex items-center gap-2 font-extrabold tracking-tight text-white">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-sm text-white shadow-[0_8px_20px_rgba(47,107,255,0.45)]">
+            <span className="brand-mark flex h-9 w-9 items-center justify-center rounded-xl text-sm text-white">
               G
             </span>
             GymFlow

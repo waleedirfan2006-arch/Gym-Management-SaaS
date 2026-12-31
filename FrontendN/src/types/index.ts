@@ -1,30 +1,24 @@
+
 /**
- * Proposed shared types matching docs/PROJECT.md §6.
- * Subject to confirmation with the backend (FastAPI) contract.
+ * Shared types for the GymFlow application.
+ * These types are aligned with the current frontend and FastAPI backend contract.
  */
 
-/** (proposed) */
 export type Role = "admin" | "member";
 
-/** (proposed) */
 export type MembershipStatus = "active" | "expired";
 
-/** (proposed) */
 export type PaymentStatus = "pending" | "approved" | "rejected";
 
-/** (proposed) */
 export type PaymentMethod = "cash" | "jazzcash";
 
-/** (proposed) */
 export type RegistrationStatus = "pending" | "approved" | "rejected";
 
-/** (proposed) */
 export interface PlanBreakdownItem {
   label: string;
   amount: number; // PKR
 }
 
-/** (proposed) */
 export interface Plan {
   id: string;
   name: string;
@@ -33,7 +27,6 @@ export interface Plan {
   oneTimeMembershipFee: number; // PKR
 }
 
-/** (proposed) */
 export interface Member {
   id: string;
   fullName: string;
@@ -46,7 +39,6 @@ export interface Member {
   membershipStatus: MembershipStatus;
 }
 
-/** (proposed) */
 export interface Payment {
   id: string;
   memberId: string;
@@ -62,14 +54,12 @@ export interface Payment {
   notes?: string;
 }
 
-/** (proposed) */
 export interface RecordCashPaymentPayload {
   memberId: string;
   amount: number; // PKR
   notes?: string;
 }
 
-/** (proposed) */
 export interface MemberMembershipSummary {
   member: Member;
   planName: string;
@@ -78,7 +68,6 @@ export interface MemberMembershipSummary {
   isExpiringSoon: boolean;
 }
 
-/** (proposed) */
 export interface SubmitRenewalPaymentPayload {
   method: PaymentMethod;
   transactionId?: string;
@@ -86,13 +75,14 @@ export interface SubmitRenewalPaymentPayload {
   notes?: string;
 }
 
-/** (proposed) */
 export interface RegistrationRequest {
   id: string;
   fullName: string;
   phone: string;
   email?: string;
   planId: string;
+  paymentMethod: PaymentMethod;
+  paymentScreenshotUrl?: string;
   submittedAt: string; // ISO date-time
   status: RegistrationStatus;
   reviewedAt?: string; // ISO date-time
@@ -101,24 +91,23 @@ export interface RegistrationRequest {
   inviteLink?: string;
 }
 
-/** (proposed) */
 export interface RegistrationSubmission {
   fullName: string;
   phone: string;
   email?: string;
   planId: string;
+  paymentMethod: PaymentMethod;
+  paymentScreenshot?: File;
 }
 
-/** (proposed) */
 export interface CreateMemberPayload {
   fullName: string;
   phone: string;
   email?: string;
   planId: string;
-  joiningDate?: string; // ISO date (YYYY-MM-DD), optional
+  joiningDate?: string; // ISO date (YYYY-MM-DD)
 }
 
-/** (proposed) */
 export interface UpdateMemberPayload {
   fullName: string;
   phone: string;
@@ -126,7 +115,6 @@ export interface UpdateMemberPayload {
   planId: string;
 }
 
-/** (proposed) */
 export interface AuthUser {
   id: string;
   fullName: string;
@@ -136,20 +124,16 @@ export interface AuthUser {
   memberId?: string;
 }
 
-/** (proposed) */
 export interface AuthSession {
   user: AuthUser;
 }
 
-/** (proposed) */
 export interface LoginCredentials {
   identifier: string; // email or phone
   password: string;
 }
 
-/** (proposed) */
 export interface SetPasswordPayload {
   token: string;
   password: string;
 }
-

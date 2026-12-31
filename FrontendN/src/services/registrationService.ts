@@ -1,12 +1,17 @@
-import { mockPlans, mockRegistrations } from "../mocks";
-import type { Plan, RegistrationRequest, RegistrationSubmission } from "../types";
-import { isMockAuthEnabled, registerMockInviteToken } from "./authService";
+
+import type {
+  Plan,
+  RegistrationRequest,
+  RegistrationSubmission,
+} from "../types";
+
 export type RegistrationErrorCode =
   | "NOT_FOUND"
   | "INVALID_STATE"
   | "INVALID_PLAN"
   | "API_NOT_IMPLEMENTED"
   | "API_ERROR";
+
 export class RegistrationServiceError extends Error {
   readonly code: RegistrationErrorCode;
 
@@ -17,122 +22,76 @@ export class RegistrationServiceError extends Error {
   }
 }
 
-const REGISTRATIONS_STORAGE_KEY = "gym_management_mock_registrations";
-const MOCK_DELAY_MS = 300;
+const API_URL = "http://127.0.0.1:8000";
 
-function delay(ms: number): Promise<void> {
-  return new Promise((resolve) => {
-    window.setTimeout(resolve, ms);
-  });
+interface BackendRegistration {
+  id: number;
+  full_name: string;
+  phone: string;
+  email?: string | null;
+  plan_id: number;
+  payment_method: "cash" | "jazzcash";
+  payment_screenshot_url?: string | null;
+  status: "pending" | "approved" | "rejected";
+  submitted_at: string;
+  reviewed_at?: string | null;
+  rejection_reason?: string | null;
 }
 
-function assertMockMode(): void {
-  if (!isMockAuthEnabled()) {
-    throw new RegistrationServiceError(
-      "Real API registration endpoints are not implemented yet. Set VITE_USE_MOCKS=true to use mock data.",
-      "API_NOT_IMPLEMENTED"
-    );
-  }
+interface BackendPlan {
+  id: number;
+  name: string;
+  joining_fee: number;
+  monthly_gym_fee: number;
+  monthly_personal_training_fee: number;
 }
 
-function isValidRegistrationRequest(value: unknown): value is RegistrationRequest {
-  if (typeof value !== "object" || value === null) return false;
-  const candidate = value as Record<string, unknown>;
-  return (
-    typeof candidate.id === "string" &&
-    typeof candidate.fullName === "string" &&
-    typeof candidate.phone === "string" &&
-    typeof candidate.planId === "string" &&
-    typeof candidate.submittedAt === "string" &&
-    (candidate.status === "pending" ||
-      candidate.status === "approved" ||
-      candidate.status === "rejected")
-  );
-}
-
-function readStoredRegistrations(): RegistrationRequest[] {
+async function apiRequest<T>(
+  endpoint: string,
+  options: RequestInit = {}
+): Promise<T> {
   try {
-    const raw = window.sessionStorage.getItem(REGISTRATIONS_STORAGE_KEY);
-    if (!raw) {
-      const seeded = mockRegistrations.map((item) => ({ ...item }));
-      writeStoredRegistrations(seeded);
-      return seeded;
-    }
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) {
-      return mockRegistrations.map((item) => ({ ...item }));
-    }
-    return parsed.filter(isValidRegistrationRequest);
-  } catch {
-    return mockRegistrations.map((item) => ({ ...item }));
-  }
-}
+    const isFormData = options.body instanceof FormData;
 
-function writeStoredRegistrations(items: RegistrationRequest[]): void {
-  window.sessionStorage.setItem(REGISTRATIONS_STORAGE_KEY, JSON.stringify(items));
-}
+    const response = await fetch(`${API_URL}${endpoint}`, {
+      ...options,
+      headers: {
+        ...(isFormData
+          ? {}
+          : { "Content-Type": "application/json" }),
+        ...options.headers,
+      },
+    });
 
-function generateMockRegistrationId(existing: RegistrationRequest[]): string {
-  const maxNumber = existing.reduce((max, item) => {
-    const match = /^REG-(\d+)$/.exec(item.id);
-    if (!match) return max;
-    const parsed = Number.parseInt(match[1], 10);
-    return Number.isNaN(parsed) ? max : Math.max(max, parsed);
-  }, 3000);
-  return `REG-${maxNumber + 1}`;
-}
-
-function generateMockInviteToken(registrationId: string): string {
-  const randomSuffix =
-    typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
-      ? crypto.randomUUID().slice(0, 8)
-      : Math.random().toString(36).slice(2, 10);
-  return `invite-${registrationId.toLowerCase()}-${randomSuffix}`;
-}
-
-export async function listPlans(): Promise<Plan[]> {
-  try {
-    const response = await fetch("http://127.0.0.1:8000/plans");
+    const data = await response.json().catch(() => null);
 
     if (!response.ok) {
-      throw new Error(`Backend returned status ${response.status}`);
-    }
+      const message =
+        typeof data?.detail === "string"
+          ? data.detail
+          : `Backend request failed (${response.status}).`;
 
-    const data = await response.json();
+      let code: RegistrationErrorCode = "API_ERROR";
 
-    return data.map((item: {
-      id: number;
-      name: string;
-      joining_fee: number;
-      monthly_gym_fee: number;
-      monthly_personal_training_fee: number;
-    }) => {
-      const gymFee = Number(item.monthly_gym_fee);
-      const trainingFee = Number(item.monthly_personal_training_fee);
-
-      const breakdown = [
-        {
-          label: gymFee === 3000 ? "Gym and cardio" : "Gym",
-          amount: gymFee,
-        },
-      ];
-
-      if (trainingFee > 0) {
-        breakdown.push({
-          label: "Training",
-          amount: trainingFee,
-        });
+      if (response.status === 404) {
+        code = "NOT_FOUND";
       }
 
-      return {
-        id: String(item.id),
-        name: item.name,
-        breakdown,
-        monthlyTotal: gymFee + trainingFee,
-        oneTimeMembershipFee: Number(item.joining_fee),
-      };
-    });
-  } catch {
+      if (response.status === 400) {
+        code = message.toLowerCase().includes("pending")
+          ? "INVALID_STATE"
+          : "INVALID_PLAN";
+      }
+
+      throw new RegistrationServiceError(message, code);
+    }
+
+    return data as T;
+  } catch (error) {
+    if (error instanceof RegistrationServiceError) {
+      throw error;
+    }
+
     throw new RegistrationServiceError(
       "Unable to connect to the backend. Make sure the FastAPI server is running.",
       "API_ERROR"
@@ -140,20 +99,82 @@ export async function listPlans(): Promise<Plan[]> {
   }
 }
 
-export async function listRegistrations(): Promise<RegistrationRequest[]> {
-  assertMockMode();
-  await delay(MOCK_DELAY_MS);
-  const items = readStoredRegistrations();
-  return [...items].sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
+function mapRegistration(
+  item: BackendRegistration
+): RegistrationRequest {
+  return {
+    id: String(item.id),
+    fullName: item.full_name,
+    phone: item.phone,
+    ...(item.email ? { email: item.email } : {}),
+    planId: String(item.plan_id),
+    paymentMethod: item.payment_method,
+    ...(item.payment_screenshot_url
+      ? { paymentScreenshotUrl: item.payment_screenshot_url }
+      : {}),
+    submittedAt: item.submitted_at,
+    status: item.status,
+    ...(item.reviewed_at
+      ? { reviewedAt: item.reviewed_at }
+      : {}),
+    ...(item.rejection_reason
+      ? { rejectionReason: item.rejection_reason }
+      : {}),
+  };
+}
+
+export async function listPlans(): Promise<Plan[]> {
+  const data = await apiRequest<BackendPlan[]>("/plans");
+
+  return data.map((item) => {
+    const gymFee = Number(item.monthly_gym_fee);
+    const trainingFee = Number(
+      item.monthly_personal_training_fee
+    );
+
+    const breakdown = [
+      {
+        label: gymFee === 3000 ? "Gym and cardio" : "Gym",
+        amount: gymFee,
+      },
+    ];
+
+    if (trainingFee > 0) {
+      breakdown.push({
+        label: "Training",
+        amount: trainingFee,
+      });
+    }
+
+    return {
+      id: String(item.id),
+      name: item.name,
+      breakdown,
+      monthlyTotal: gymFee + trainingFee,
+      oneTimeMembershipFee: Number(item.joining_fee),
+    };
+  });
+}
+
+export async function listRegistrations(): Promise<
+  RegistrationRequest[]
+> {
+  const data = await apiRequest<BackendRegistration[]>(
+    "/registrations"
+  );
+
+  return data.map(mapRegistration);
 }
 
 export async function submitRegistration(
   payload: RegistrationSubmission
 ): Promise<RegistrationRequest> {
-  assertMockMode();
-  await delay(MOCK_DELAY_MS);
+  const plans = await listPlans();
 
-  const planExists = mockPlans.some((plan) => plan.id === payload.planId);
+  const planExists = plans.some(
+    (plan) => plan.id === String(payload.planId)
+  );
+
   if (!planExists) {
     throw new RegistrationServiceError(
       "Selected membership plan was not found. Please pick a valid plan.",
@@ -161,92 +182,80 @@ export async function submitRegistration(
     );
   }
 
-  const current = readStoredRegistrations();
-  const trimmedEmail = payload.email?.trim();
+  if (
+    payload.paymentMethod === "jazzcash" &&
+    !payload.paymentScreenshot
+  ) {
+    throw new RegistrationServiceError(
+      "Please upload your JazzCash payment screenshot.",
+      "API_ERROR"
+    );
+  }
 
-  const created: RegistrationRequest = {
-    id: generateMockRegistrationId(current),
-    fullName: payload.fullName.trim(),
-    phone: payload.phone.trim(),
-    ...(trimmedEmail ? { email: trimmedEmail } : {}),
-    planId: payload.planId,
-    submittedAt: new Date().toISOString(),
-    status: "pending",
-  };
+  // First, create the registration.
+  const data = await apiRequest<BackendRegistration>(
+    "/registrations",
+    {
+      method: "POST",
+      body: JSON.stringify({
+        full_name: payload.fullName.trim(),
+        phone: payload.phone.trim(),
+        email: payload.email?.trim() || null,
+        plan_id: Number(payload.planId),
+        payment_method: payload.paymentMethod,
+      }),
+    }
+  );
 
-  writeStoredRegistrations([created, ...current]);
-  return created;
+  // For JazzCash, upload the screenshot separately.
+  if (
+    payload.paymentMethod === "jazzcash" &&
+    payload.paymentScreenshot
+  ) {
+    const formData = new FormData();
+
+    formData.append("file", payload.paymentScreenshot);
+
+    const uploadedData = await apiRequest<BackendRegistration>(
+      `/registrations/${data.id}/payment-screenshot`,
+      {
+        method: "POST",
+        body: formData,
+      }
+    );
+
+    return mapRegistration(uploadedData);
+  }
+
+  return mapRegistration(data);
 }
 
 export async function approveRegistration(
   registrationId: string
 ): Promise<RegistrationRequest> {
-  assertMockMode();
-  await delay(MOCK_DELAY_MS);
+  const data = await apiRequest<BackendRegistration>(
+    `/registrations/${encodeURIComponent(registrationId)}/approve`,
+    {
+      method: "POST",
+    }
+  );
 
-  const current = readStoredRegistrations();
-  const index = current.findIndex((item) => item.id === registrationId);
-  if (index === -1) {
-    throw new RegistrationServiceError("Registration request not found.", "NOT_FOUND");
-  }
-
-  const target = current[index];
-  if (target.status !== "pending") {
-    throw new RegistrationServiceError(
-      "Only pending registration requests can be approved.",
-      "INVALID_STATE"
-    );
-  }
-
-  const inviteToken = generateMockInviteToken(target.id);
-  const inviteLink = `/set-password?token=${encodeURIComponent(inviteToken)}`;
-  registerMockInviteToken(inviteToken);
-
-  const updated: RegistrationRequest = {
-    ...target,
-    status: "approved",
-    reviewedAt: new Date().toISOString(),
-    inviteToken,
-    inviteLink,
-  };
-
-  const next = [...current];
-  next[index] = updated;
-  writeStoredRegistrations(next);
-  return updated;
+  return mapRegistration(data);
 }
 
 export async function rejectRegistration(
   registrationId: string,
   reason?: string
 ): Promise<RegistrationRequest> {
-  assertMockMode();
-  await delay(MOCK_DELAY_MS);
+  const data = await apiRequest<BackendRegistration>(
+    `/registrations/${encodeURIComponent(registrationId)}/reject`,
+    {
+      method: "POST",
+      body: JSON.stringify({
+        reason: reason?.trim() || null,
+      }),
+    }
+  );
 
-  const current = readStoredRegistrations();
-  const index = current.findIndex((item) => item.id === registrationId);
-  if (index === -1) {
-    throw new RegistrationServiceError("Registration request not found.", "NOT_FOUND");
-  }
-
-  const target = current[index];
-  if (target.status !== "pending") {
-    throw new RegistrationServiceError(
-      "Only pending registration requests can be rejected.",
-      "INVALID_STATE"
-    );
-  }
-
-  const trimmedReason = reason?.trim();
-  const updated: RegistrationRequest = {
-    ...target,
-    status: "rejected",
-    reviewedAt: new Date().toISOString(),
-    ...(trimmedReason ? { rejectionReason: trimmedReason } : {}),
-  };
-
-  const next = [...current];
-  next[index] = updated;
-  writeStoredRegistrations(next);
-  return updated;
+  return mapRegistration(data);
 }
